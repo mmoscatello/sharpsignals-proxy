@@ -20,7 +20,7 @@ const express = require('express');
 const cors = require('cors');
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 const ODDS_BASE = 'https://api.the-odds-api.com/v4';
 
 // Allow requests from any origin (the Claude artifact)
@@ -66,7 +66,7 @@ app.get('/odds/:leagueKey', async (req, res) => {
 // Health check
 app.get('/ping', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n✅ SharpSignals proxy running at http://localhost:${PORT}`);
   console.log(`   Routing → ${ODDS_BASE}`);
   console.log(`   Press Ctrl+C to stop\n`);
